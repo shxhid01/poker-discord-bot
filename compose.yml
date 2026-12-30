@@ -1,0 +1,27 @@
+services:
+  poker-bot:
+    build: .
+    restart: unless-stopped
+    init: true
+    environment:
+      # Compose reads these from .env beside this file.
+      DISCORD_TOKEN: "${DISCORD_TOKEN:?Set DISCORD_TOKEN in .env first}"
+      GUILD_ID: "${GUILD_ID:-}"
+      POKER_DATA_DIR: /data
+    volumes:
+      - poker-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  poker-data:
